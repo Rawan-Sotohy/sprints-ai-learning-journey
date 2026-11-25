@@ -1,0 +1,16 @@
+Subject: RE: URGENT: Apex Financial Summary Pipeline Rewrite - Vectorized Pipeline Completed
+
+Dear Dr. Diop,
+
+I am pleased to confirm that the vectorized Executive Summary Report Pipeline for the Apex Financial account is complete and ready for tomorrow's 9 AM client meeting. Please find the following files attached:
+
+1. pipeline.ipynb - the completed, executed Jupyter Notebook containing the pipeline and markdown explanations
+2. executive_summary.csv - the aggregated sum and mean of transaction amounts by region, with multi-level column headers preserved
+
+Vectorization applies operations to entire arrays or DataFrame columns at once instead of processing individual records through explicit Python loops. It performs better because Pandas and NumPy rely on optimized low-level implementations, which reduces Python interpreter overhead and improves speed and memory efficiency on large datasets.
+
+Please let me know if you would like any adjustments before the meeting.
+
+Best regards,
+Rawan Sotohy
+Nexus Analytics Group
