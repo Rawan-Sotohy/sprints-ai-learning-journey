@@ -1,0 +1,83 @@
+{
+  "ner": {
+    "date_precision": 1.0,
+    "date_recall": 1.0,
+    "date_f1": 1.0,
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "mismatches": []
+  },
+  "embeddings": {
+    "n_sentences": 87,
+    "vocab": 578,
+    "dim": 50,
+    "window": 3,
+    "algo": "skip-gram",
+    "epochs": 200,
+    "min_count": 1,
+    "similar_w2v_pytorch": [
+      [
+        "tensors",
+        0.8613274693489075
+      ],
+      [
+        "accuracy",
+        0.8469832539558411
+      ],
+      [
+        "architectures",
+        0.8109821081161499
+      ],
+      [
+        "bit",
+        0.8093580007553101
+      ],
+      [
+        "behind",
+        0.7964912056922913
+      ]
+    ],
+    "similar_ft_pytorch": [
+      [
+        "tensors",
+        0.8218780159950256
+      ],
+      [
+        "accuracy",
+        0.8074803948402405
+      ],
+      [
+        "detailing",
+        0.7916491031646729
+      ],
+      [
+        "like",
+        0.7860020399093628
+      ],
+      [
+        "behind",
+        0.7725198864936829
+      ]
+    ],
+    "oov_word": "pytorches",
+    "oov_in_w2v": false,
+    "oov_in_ft_vocab": false,
+    "ft_oov_similar": [
+      [
+        "pytorch",
+        0.979195237159729
+      ],
+      [
+        "methodologies",
+        0.8429116606712341
+      ],
+      [
+        "accuracy",
+        0.837957501411438
+      ]
+    ],
+    "ft_oov_to_pytorch_cos": 0.9791952967643738,
+    "w2v_oov_vector": false
+  }
+}
