@@ -1,0 +1,436 @@
+{
+  "name": "Sprints Learner Success Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "learner-success",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b9a6049b-774d-5868-a405-c813c633ea84",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "learner-success-agent"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body;\nlet err = null;\nif (b === null || typeof b !== 'object' || Array.isArray(b)) err = 'body must be a JSON object';\nelse if (b.learner_id === undefined || b.learner_id === null || typeof b.learner_id === 'boolean' || !['number','string'].includes(typeof b.learner_id) || String(b.learner_id).trim() === '') err = 'learner_id is required (int or string)';\nelse if (typeof b.message !== 'string' || b.message.trim() === '') err = 'message is required (non-empty string)';\nelse if (b.message.length > 2000) err = 'message too long (max 2000 chars)';\nreturn [{ json: { valid: err === null, error: err, learner_id: b && b.learner_id, message: b && b.message } }];"
+      },
+      "id": "3a5ff438-e0a5-5302-9a11-616f87a0ea7b",
+      "name": "Validate request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "97add66f-d0ad-5a15-bb0a-d3e6b89a2e1d",
+      "name": "Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 400, action: 'validation_error', error: $json.error } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "0cf178f2-7d97-57e5-9e5b-d66349b6d854",
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const j = $input.first().json;\nreturn [{ json: { learner_id: j.learner_id, message: j.message.replace(/\\s+/g, ' ').trim() } }];"
+      },
+      "id": "3dc67583-ee08-5439-bde6-f2198068b91e",
+      "name": "Normalize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AGENT_SERVICE_URL || 'http://127.0.0.1:8000' }}/sentiment",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.message }) }}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "id": "2a3c9e08-c254-526d-9c5b-543fbe0db88a",
+      "name": "Sentiment (TextBlob)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.label }}",
+              "rightValue": "negative",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "b7308f83-ff73-57c5-99e9-1a118ecfc565",
+      "name": "Negative?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AGENT_SERVICE_URL || 'http://127.0.0.1:8000' }}/retrieve",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $('Normalize').first().json.message }) }}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "id": "cbea1fd6-6321-5bcd-8291-0daac317c3a1",
+      "name": "RAG retrieve",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ $json.grounded }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "298188bf-5459-5b39-b47f-6c1b431ff0c3",
+      "name": "Grounded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const n = $('Normalize').first().json;\nconst s = $('Sentiment (TextBlob)').first().json;\nconst r = $input.first().json;\nreturn [{ json: { status: 200, learner_id: n.learner_id, action: 'automated_response', sentiment: { polarity: s.polarity, label: s.label },\n  reply: r.answer, sources: r.hits.length ? [r.hits[0].source] : [], retrieval_score: r.hits.length ? Math.round(r.hits[0].score * 1000) / 1000 : null } }];"
+      },
+      "id": "d4ec8f4c-c0d0-5708-a184-06f61c9e9664",
+      "name": "Build automated response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const n = $('Normalize').first().json;\nconst s = $('Sentiment (TextBlob)').first().json;\nconst negative = s.label === 'negative';\nreturn [{ json: { learner_id: n.learner_id, message: n.message, polarity: s.polarity, sentiment_label: s.label,\n  reason: negative ? 'negative_sentiment' : 'no_relevant_knowledge', priority: negative ? 'high' : 'normal' } }];"
+      },
+      "id": "712c70a2-7a5f-5f52-8a44-5fc93169d611",
+      "name": "Prepare escalation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AGENT_SERVICE_URL || 'http://127.0.0.1:8000' }}/escalate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "id": "62a4dae4-a0ca-589c-a4d3-8b2e275f3f48",
+      "name": "Log escalation (ticket)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Prepare escalation').first().json;\nconst t = $input.first().json;\nconst negative = p.reason === 'negative_sentiment';\nreturn [{ json: { status: 200, learner_id: p.learner_id, action: 'human_escalation', reason: p.reason, priority: p.priority,\n  sentiment: { polarity: p.polarity, label: p.sentiment_label }, ticket_id: t.ticket_id,\n  reply: negative ? \"I'm sorry you're having a hard time. I've passed this to a human learner-success team member who will contact you.\"\n                  : \"I couldn't find this in the curriculum documents I have, so I've forwarded it to a human. Could you add more detail (module, week)?\" } }];"
+      },
+      "id": "1b1061c7-0737-5387-a7fd-7217850e912a",
+      "name": "Build escalation response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b0bef31a-b55f-5bc6-8094-d3440d6e22eb",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        440
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate request": {
+      "main": [
+        [
+          {
+            "node": "Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "node": "Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize": {
+      "main": [
+        [
+          {
+            "node": "Sentiment (TextBlob)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sentiment (TextBlob)": {
+      "main": [
+        [
+          {
+            "node": "Negative?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Negative?": {
+      "main": [
+        [
+          {
+            "node": "Prepare escalation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "RAG retrieve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RAG retrieve": {
+      "main": [
+        [
+          {
+            "node": "Grounded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grounded?": {
+      "main": [
+        [
+          {
+            "node": "Build automated response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build automated response": {
+      "main": [
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare escalation": {
+      "main": [
+        [
+          {
+            "node": "Log escalation (ticket)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log escalation (ticket)": {
+      "main": [
+        [
+          {
+            "node": "Build escalation response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build escalation response": {
+      "main": [
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
