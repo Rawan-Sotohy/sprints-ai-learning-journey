@@ -1,0 +1,6 @@
+
+Deliverables
+• Shareable repository or workspace link (containing Jupyter Notebooks, Python Scripts, and the n8n Workflow Export)
+• Model Evaluation Report (written report in PDF format detailing PyTorch architectures, NLP methodologies, and metric outcomes)
+• 8-10 slide final presentation deck (incorporating the Architecture Diagram and Entity-Relationship Diagram)
+• 3-5 minute recorded demo or walkthrough (.mp4) showcasing the end-to-end n8n workflow and SQL Query File executions

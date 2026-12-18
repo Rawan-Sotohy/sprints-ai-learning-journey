@@ -1,0 +1,8 @@
+
+Milestones (two weeks)
+• Days 1-2, Discovery: study the client kickoff deck and the recorded discovery call, write a one-page project charter (problem, scope, success criteria
+• Days 3-5, Foundation: build the core structure and a first thin end-to-end slice that proves the approach on the starter assets.
+• Days 6-9, Build: complete every functional requirement, test as you go, keep a short changelog of decisions.
+• Days 10-11, Quality: meet the non-functional requirements, fix defects, polish everything the Sprints stakeholder will see.
+• Days 12-13, Report and deck: write the PDF report and the 8-10 slide final presentation.
+• Day 14, Demo and submission: record the 3-5 minute walkthrough, check your work against the rubric, submit.

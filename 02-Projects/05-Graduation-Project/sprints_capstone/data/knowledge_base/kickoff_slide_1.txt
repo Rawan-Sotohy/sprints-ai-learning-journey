@@ -1,0 +1,4 @@
+
+Sprints AI-Powered Learner Success & Support Agent
+Client kickoff  |  AI & Machine Learning - Intermediate  |  presented by Tarek Mahmoud, Sprints, Lead AI Researcher
+• You have just joined Sprints (sprints.ai) as an AI & ML Engineer. Our mission at Sprints is to bridge the tech talent gap across the MENA region, starting right here in Egypt. We have thousands of learners enrolled in intensive, market-driven bootcamps, interacting with our LMS, AI graders, and support teams daily. Our technology stack relies heavily on Python, deep learning frameworks like PyTorch, and event-driven automation via n8n to deliver a seamless educational experience. With the recent launch of our nationwide "AI Pioneers" cohort in partnership with local tech initiatives, our support desk is completely overwhelmed. Learners are submitting complex, unstructured queries about cours
