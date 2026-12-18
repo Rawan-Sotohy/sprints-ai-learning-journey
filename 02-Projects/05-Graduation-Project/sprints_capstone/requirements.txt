@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+torch
+spacy>=3.8
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+gensim
+textblob
+nltk
+matplotlib
+reportlab
+nbformat
+nbconvert
+ipykernel
+pytest
