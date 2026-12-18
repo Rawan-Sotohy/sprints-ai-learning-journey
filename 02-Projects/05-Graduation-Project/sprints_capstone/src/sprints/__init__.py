@@ -1,0 +1,4 @@
+"""Sprints Learner Success capstone package."""
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+SEED = 42
