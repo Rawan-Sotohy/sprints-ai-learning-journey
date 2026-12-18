@@ -1,0 +1,15 @@
+// ER diagram (Mermaid erDiagram syntax; render at mermaid.live or in GitHub). PNG version: outputs/figures/erd.png
+erDiagram
+  COHORTS ||--o{ LEARNERS : "has"
+  LEARNERS ||--o{ QUIZ_SCORES : "weeks 1-5 (missing week = no row)"
+  LEARNERS ||--o| PROJECT_RESULTS : "final project (0..1)"
+  LEARNERS ||--o{ FORUM_POSTS : "writes"
+  LEARNERS ||--o{ SUPPORT_ESCALATIONS : "agent log (runtime)"
+  MODULES { int module_id PK  text name  int sprint_no }
+  COHORTS { int cohort_id PK  text city }
+  LEARNERS { text learner_id PK  int cohort_id FK  int dropped_out }
+  QUIZ_SCORES { text learner_id PK,FK  int week_no PK  real score }
+  PROJECT_RESULTS { text learner_id PK,FK  real project_score }
+  FORUM_POSTS { int post_id PK  text learner_id FK  text body }
+  SUPPORT_ESCALATIONS { int escalation_id PK  text learner_id  text message  real sentiment  text reason  text priority  text created_at }
+// MODULES is a reference table (4 sprints from the kickoff deck); the data has no module-level grades, so no FK links yet.
