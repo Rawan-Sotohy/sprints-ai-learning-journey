@@ -1,8 +1,0 @@
-
-What we need from you (1/2)
-• {"requirement": "[Sprint 1: Practical Data Analytics] Design a relational database schema mapping Sprints learners, cour
-• {"requirement": "[Sprint 1: Practical Data Analytics] Perform extensive data cleaning on the provided learner dataset us
-• {"requirement": "[Sprint 1: Practical Data Analytics] Generate visualizations using Matplotlib to map out historical dro
-• {"requirement": "[Sprint 2: Intro to Machine Learning] Implement a supervised feed-forward neural network to classify le
-• {"requirement": "[Sprint 3: Deep Learning] Build an LSTM sequence model to process the temporal sequence of a learner's
-• {"requirement": "[Sprint 4: NLP & Generative AI] Develop an NLP pipeline that applies Named Entity Recognition (NER) to

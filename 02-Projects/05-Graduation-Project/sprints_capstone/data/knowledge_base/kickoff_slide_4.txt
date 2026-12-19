@@ -1,6 +1,0 @@
-
-What we need from you (2/2)
-• {"requirement": "[Sprint 4: NLP & Generative AI] Train a custom Word2Vec model on the Sprints curriculum corpus to gener
-• {"requirement": "[Sprint 4: NLP & Generative AI] Construct an event-driven n8n workflow triggered by an HTTP node that r
-• {"requirement": "[Sprint 4: NLP & Generative AI] Integrate TextBlob within the n8n pipeline to assess the sentiment of t
-• {"requirement": "[Sprints 1-4 Integration] Combine the database queries, ML/DL models, and NLP pipelines into a cohesive

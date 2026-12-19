@@ -1,8 +1,0 @@
-
-How you will be graded (pass mark 60/100)
-• Functional completeness, 35 pts: Every functional requirement is implemented and demonstrably works on the provided starter assets.
-• Quality of the work, 20 pts: Non-functional requirements are met; structure, naming, documentation and setup are clean and reproducible.
-• Integration of the whole bundle, 15 pts: The solution draws on all sprints of the bundle, not only the last one, and the choices are justified.
-• Written report (PDF), 10 pts: Problem, approach, decisions, trade-offs, results and limitations are explained clearly.
-• Final presentation deck, 10 pts: 8-10 slides telling the business story to the Sprints stakeholder: problem, solution, evidence, next steps.
-• Recorded demo, 10 pts: A 3-5 minute walkthrough showing the working deliverable end to end.

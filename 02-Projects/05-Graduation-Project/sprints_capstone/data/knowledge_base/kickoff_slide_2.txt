@@ -1,4 +1,0 @@
-
-The business situation
-• **Client:** Sprints (sprints.ai) **Engagement Type:** 2-Week Capstone Project (Graduation Deliverable) **Project:** Sprints AI-Powered Learner Success & Support Agent Welcome to the team. As you know, Sprints is rapidly scaling its technology bootcamps across Egypt. While our market-driven curriculum is highly effective, the sheer volume of our latest "AI Pioneers" cohort has strained our technical support and learner success teams.
-• We are currently facing a dual problem: first, we cannot manually identify which learners are at risk of dropping out based on their fragmented LMS interactions; second, our support desk is flooded with repetitive curriculum questions that delay human response times for critical issues. To resolve this, Sprints leadership has commissioned the development of an end-to-end automated Learner Success Agent. We need a system that integrates everything you have mastered over the past sprints.

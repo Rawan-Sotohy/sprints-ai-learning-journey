@@ -1,6 +1,0 @@
-
-Quality bar
-• Model Accuracy: The PyTorch classification models must achieve an F1 score of at least 0.82 on the test set, minimizing false negatives for 'High Risk' learners
-• Workflow Latency: The n8n agent must process incoming HTTP requests, run the sentiment analysis, and execute routing logic in under 3.5 seconds.
-• Code Modularity: Python scripts must be strictly modular, separating database connection logic, PyTorch model definitions, and NLP preprocessing into distinct f
-• Documentation: The Model Evaluation Report must explicitly address how the hidden state in your LSTM mitigates data loss, and how the latent space distributions

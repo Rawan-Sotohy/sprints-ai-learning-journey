@@ -1,6 +1,0 @@
-
-Starter assets
-• This kickoff deck (PPTX)
-• Recorded discovery call with the client (MP3)
-• sprints_learner_data.csv: A synthetic dataset containing 2,000 rows of learner records. Columns must include: learner_id, cohort_city (e
-• sprints_capstone_starter.repo_link: A starter GitHub repository containing a basic Docker setup for a local n8n instance, an empty Jupyter Noteboo

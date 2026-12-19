@@ -1,7 +1,0 @@
-# Project Charter — Sprints AI-Powered Learner Success & Support Agent
-**Problem.** Sprints' "AI Pioneers" cohort overwhelms the support desk: (1) at-risk learners are not identified early; (2) repetitive curriculum questions delay critical issues. (Kickoff deck, Tarek Mahmoud.)
-**Scope.** SQL schema + analytics, pandas cleaning, Matplotlib EDA, PyTorch FFN dropout classifier, PyTorch LSTM on 5 weekly scores, spaCy NER, Word2Vec/FastText, n8n webhook agent (TextBlob sentiment, RAG, human escalation), report, 8–10 slide deck, demo.
-**Success criteria (deck):** F1 ≥ 0.82 on test with few High-Risk false negatives; agent latency < 3.5 s; modular code; report explains LSTM hidden state and latent-space distributions; deliverables: repo, PDF report, deck, 3–5 min mp4.
-**From the discovery call** (machine transcription with low accuracy; only the clearly recognised statements are relied on): success = an agent that proactively flags disengaged learners from behavioural data and automatically resolves curriculum questions; must fit the existing Python-based stack; two-week timeline; main worry is silent dropout missed by sequential tracking; wants a live end-to-end demo.
-**Assumptions.** Dataset is 25 rows (not 2,000); "High Risk" = `dropped_out`; no curriculum corpus supplied → knowledge base built from deck text only.
-**Out of scope / not possible here.** Live n8n execution, LLM generation (no credentials), MP4 recording.
